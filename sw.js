@@ -1,11 +1,11 @@
-const CACHE = 'zishiguang-v67';
+const CACHE = 'zishiguang-v68';
 const GENERATED_AUDIO_CACHE = 'zishiguang-generated-audio-v1';
 const GENERATED_AUDIO_PATH = new URL('./assets/generated-tts/', self.registration.scope).pathname;
 const REPOSITORY_AUDIO_URL = 'https://raw.githubusercontent.com/caoyanli0606/zishiguang/main/assets/generated-tts/';
 const PUG_GREETING_FILE = './assets/voice-pack/pipi-welcome-boy-c.mp3';
 const PUG_GREETING_URL = new URL(PUG_GREETING_FILE, self.registration.scope).href;
 const REVIEW_SUMMARY_FILES = ['./assets/voice-pack/review-summary-boy-c-v1.mp3', './assets/voice-pack/review-summary-boy-c-v1.json'];
-const FILES = ['./', './index.html', './styles.css?v=67', './cloud-config.js?v=67', './app.js?v=67', './manifest.webmanifest', './assets/pug-runner.png', './assets/pipi-volcano.webp', PUG_GREETING_FILE, './assets/voice-pack/bingo-boy-c.mp3?v=53', './assets/voice-pack/known-boy-c.mp3?v=53', './assets/voice-pack/familiar-boy-c.mp3?v=53', './assets/voice-pack/again-boy-c.mp3?v=53', './assets/voice-pack/pair-complete.mp3', './assets/voice-pack/round-complete.mp3', './assets/voice-pack/listen-again.mp3', './assets/voice-pack/sentence-complete.mp3', ...REVIEW_SUMMARY_FILES];
+const FILES = ['./', './index.html', './styles.css?v=68', './cloud-config.js?v=68', './app.js?v=68', './pinyin-pro.js?v=68', './manifest.webmanifest', './assets/pug-runner.png', './assets/pipi-volcano.webp', PUG_GREETING_FILE, './assets/voice-pack/bingo-boy-c.mp3?v=53', './assets/voice-pack/known-boy-c.mp3?v=53', './assets/voice-pack/familiar-boy-c.mp3?v=53', './assets/voice-pack/again-boy-c.mp3?v=53', './assets/voice-pack/pair-complete.mp3', './assets/voice-pack/round-complete.mp3', './assets/voice-pack/listen-again.mp3', './assets/voice-pack/sentence-complete.mp3', ...REVIEW_SUMMARY_FILES];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

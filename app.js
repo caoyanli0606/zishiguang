@@ -5,6 +5,16 @@ const TEXTBOOK_KEY = 'zishiguang-textbook-v1';
 const TEXTBOOK_CATALOG_ID = 'textbook-catalog-v1';
 const TEXTBOOK_OVERRIDES_KEY = 'zishiguang-textbook-overrides-v1';
 const LESSON_PRACTICE_KEY = 'zishiguang-lesson-practice-v1';
+const SIMILAR_GROUPS_KEY = 'zishiguang-similar-groups-v1';
+const COMMON_SIMILAR_GROUPS = ['未末', '土士', '日目', '木本', '己已巳', '晴睛', '辨辩瓣'];
+const SIMILAR_SHAPE_HINTS = {
+  未: '两横中，下横长', 末: '两横中，上横长',
+  土: '下横长', 士: '上横长', 日: '框内一横', 目: '框内两横',
+  木: '撇捺从中间向两边展开', 本: '木字下方多一短横',
+  己: '上方留口', 已: '竖弯钩伸进半格', 巳: '上方封口',
+  晴: '左边是日，晴天', 睛: '左边是目，眼睛',
+  辨: '中间是点和撇', 辩: '中间是讠', 瓣: '中间是瓜',
+};
 const PRACTICE_LEVELS = [
   { level: 1, label: '再练练' },
   { level: 2, label: '有点熟' },
@@ -27,6 +37,10 @@ const FEEDBACK_AUDIO_FILES = {
 };
 const REVIEW_SUMMARY_VOICE = './assets/voice-pack/review-summary-boy-c-v1';
 const WORD_FALLBACKS = {
+  未: ['未来', '未完成'], 末: ['周末', '期末'], 土: ['泥土', '土地'], 士: ['士兵', '战士'],
+  日: ['日出', '日记'], 目: ['目光', '耳目'], 木: ['木头', '木板'], 本: ['课本', '本子'],
+  己: ['自己', '知己'], 已: ['已经', '早已'], 巳: ['巳时'], 晴: ['晴天', '晴朗'], 睛: ['眼睛', '点睛'],
+  辨: ['辨认', '分辨'], 辩: ['辩论', '争辩'], 瓣: ['花瓣', '蒜瓣'],
   哥:['哥哥','大哥'],鸦:['乌鸦','鸦片'],蛙:['青蛙','牛蛙'],狗:['小狗','狼狗'],伞:['雨伞','打伞'],兔:['白兔','兔子'],爪:['爪子','鸡爪'],霜:['冰霜','霜花'],弓:['弓箭','拉弓'],吴:['吴国'],页:['页面','书页'],粽:['粽子','粽叶'],煮:['煮饭','煮熟'],蚂:['蚂蚁'],蚁:['蚂蚁','白蚁'],杨:['杨树','白杨'],袍:['长袍','棉袍'],呀:['好呀'],吗:['好吗'],吧:['走吧'],汤:['米汤','菜汤'],蚊:['蚊子','蚊虫'],啊:['好啊'],猴:['猴子','金丝猴'],掰:['掰开'],扛:['扛起','扛枪'],棵:['一棵','棵数'],咕:['咕咚','咕噜'],咚:['咕咚','叮咚'],啦:['来啦'],鹿:['小鹿','梅花鹿'],龟:['乌龟','海龟'],肚:['肚子','肚皮'],帆:['帆船','风帆'],艘:['一艘'],溪:['小溪','溪水'],榕:['榕树'],桐:['梧桐','油桐'],枫:['枫树','枫叶'],桦:['白桦','桦树'],杏:['杏花','杏子'],杉:['水杉','杉树'],蝴:['蝴蝶'],蝶:['蝴蝶','彩蝶'],壶:['水壶','茶壶'],鼻:['鼻子','鼻孔'],勺:['勺子','饭勺'],琴:['钢琴','琴声'],鹊:['喜鹊'],盯:['盯着','盯住'],朱:['朱红','朱砂'],扁:['扁担','扁平'],踩:['踩水','踩踏'],刘:['姓刘'],炒:['炒菜','炒饭'],哎:['哎呀'],哇:['好哇'],晒:['晒太阳','晾晒'],漱:['漱口'],沼:['沼泽'],闸:['水闸','闸门'],羔:['羊羔'],蝗:['蝗虫'],猬:['刺猬'],莓:['草莓'],呜:['呜咽','呜呜'],猩:['猩猩'],鸽:['鸽子','白鸽'],蚯:['蚯蚓'],蚓:['蚯蚓'],骆:['骆驼'],驼:['骆驼','驼峰'],狮:['狮子','海狮'],莺:['黄莺','夜莺'],咏:['歌咏','咏叹'],绦:['丝绦'],袄:['棉袄','夹袄'],鹃:['杜鹃'],籽:['种子','菜籽'],亭:['凉亭','亭子'],瓣:['花瓣','蒜瓣'],蔗:['甘蔗','蔗糖'],葱:['大葱','葱花'],巷:['小巷','街巷'],祭:['祭祖','祭扫'],艾:['艾草'],菊:['菊花'],菠:['菠菜','菠萝'],茄:['茄子','番茄'],炖:['炖肉','炖汤'],蘑:['蘑菇'],菇:['蘑菇','香菇'],饺:['饺子','水饺'],酱:['酱油','果酱'],茸:['毛茸茸','鹿茸'],屎:['眼屎','鸟屎'],婶:['婶婶','大婶'],陀:['陀螺'],螺:['田螺','海螺'],毽:['毽子','踢毽子'],叼:['叼走','叼着'],晌:['晌午','半晌'],棚:['大棚','车棚'],驮:['驮运','驮着'],哩:['好哩'],唉:['唉声叹气'],蹄:['马蹄','蹄子'],鹂:['黄鹂'],盏:['一盏','灯盏'],耷:['耷拉'],咦:['咦呀'],竿:['竹竿','鱼竿'],颈:['颈部','长颈鹿'],袜:['袜子','棉袜'],蜈:['蜈蚣'],蚣:['蜈蚣'],愣:['发愣','愣住'],帚:['扫帚'],桶:['水桶','木桶'],箕:['簸箕'],蔷:['蔷薇'],薇:['蔷薇'],哦:['哦呀'],
   行:['行走','步行','行动'],长:['长江','长城','长短'],只:['一只','船只'],乐:['快乐','欢乐','乐园'],得:['得到','获得'],地:['大地','土地','地方'],着:['看着','听着'],还:['还有','还是'],重:['重要','重量'],朝:['朝向','朝代'],发:['发现','出发'],好:['好人','美好'],少:['多少','很少'],数:['数学','数字'],空:['天空','空气'],更:['更加','更好'],没:['没有','没事'],几:['几个','几天'],觉:['觉得','感觉'],背:['背后','后背'],当:['当时','当天'],种:['种子','种类']
 };
@@ -66,6 +80,9 @@ let reviewScope = 'all';
 let reviewScopeLabel = '';
 let lessonPracticeSetup = null;
 let lessonPracticeBatch = null;
+let selectedSimilarGroup = '';
+let editingSimilarGroup = '';
+let similarPractice = null;
 const lessonPracticePreferences = JSON.parse(localStorage.getItem(LESSON_PRACTICE_KEY) || '{}') || {};
 let selectedLessonKeys = new Set();
 let editingLessonKey = null;
@@ -517,15 +534,21 @@ function showView(id) {
     readPractice = null;
   }
   const isEnteringTextbook = id === 'textbookView' && !$('#textbookView').classList.contains('active');
+  if (id !== 'similarView' && $('#similarView').classList.contains('active')) {
+    stopStudySpeech();
+    stopFeedbackAudio();
+  }
   document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === id));
   document.body.classList.toggle('review-page', id === 'reviewView');
-  const isMainView = id === 'homeView' || id === 'textbookView';
+  const isMainView = id === 'homeView' || id === 'textbookView' || id === 'similarView';
   $('.topbar').style.display = isMainView ? 'flex' : 'none';
   $('.hero').style.display = id === 'homeView' ? 'flex' : 'none';
   $('#mainNav').style.display = isMainView ? 'grid' : 'none';
   $('#pugRunner').classList.toggle('active', isMainView);
   $('#homeNav').classList.toggle('active', id === 'homeView');
   $('#textbookNav').classList.toggle('active', id === 'textbookView');
+  $('#similarNav').classList.toggle('active', id === 'similarView');
+  $('#openAdd').hidden = id === 'similarView';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (!isMainView) stopPugGreeting();
   if (isEnteringTextbook) syncTextbookLessons();
@@ -1155,6 +1178,10 @@ function saveManualStudyWords(event) {
       renderReadPractice();
     }
   }
+  if ($('#similarView').classList.contains('active')) {
+    renderSimilarComparison();
+    $(`#similarCards [data-similar-words="${CSS.escape(char)}"]`)?.focus({ preventScroll: true });
+  }
   showToast(entries.length ? '组词已保存' : '手动组词已删除');
 }
 
@@ -1169,6 +1196,231 @@ function shuffled(items) {
     [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
   }
   return result;
+}
+
+function parseSimilarGroup(value) {
+  return Array.from(new Set(Array.from(value.replace(/[\s\p{P}]/gu, ''))));
+}
+
+function validSimilarGroup(chars) {
+  return chars.length >= 2 && chars.length <= 8 && chars.every((char) => /^[\p{Unified_Ideograph}〇]$/u.test(char));
+}
+
+function getCustomSimilarGroups() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SIMILAR_GROUPS_KEY) || '[]');
+    return Array.isArray(saved) ? saved.filter((group) => typeof group === 'string' && validSimilarGroup(Array.from(group))) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function similarPinyin(char) {
+  const pinyin = getPinyin(char);
+  return pinyin === '—' || pinyin === char ? '' : pinyin;
+}
+
+function renderSimilarView() {
+  const custom = getCustomSimilarGroups();
+  const groups = [...custom, ...COMMON_SIMILAR_GROUPS];
+  if (!groups.includes(selectedSimilarGroup)) selectedSimilarGroup = groups[0];
+  const option = (group) => `<option value="${escapeHtml(group)}">${escapeHtml(Array.from(group).join(' · '))}</option>`;
+  const customOptions = custom.length ? `<optgroup label="我的分组">${custom.map(option).join('')}</optgroup>` : '';
+  const select = $('#similarGroupSelect');
+  select.innerHTML = `${customOptions}<optgroup label="常用分组">${COMMON_SIMILAR_GROUPS.map(option).join('')}</optgroup>`;
+  select.value = selectedSimilarGroup;
+  $('#editSimilarGroup').hidden = !custom.includes(selectedSimilarGroup);
+  renderSimilarComparison();
+}
+
+function setSimilarViewPanel(panel) {
+  $('#similarCompare').hidden = panel !== 'compare';
+  $('#similarPractice').hidden = panel !== 'practice';
+  $('#similarComplete').hidden = panel !== 'complete';
+  $('#backToSimilarCompare').hidden = panel === 'compare';
+}
+
+function renderSimilarComparison() {
+  stopStudySpeech();
+  stopFeedbackAudio();
+  similarPractice = null;
+  const chars = Array.from(selectedSimilarGroup);
+  $('#similarCards').innerHTML = chars.map((char) => {
+    const pinyin = similarPinyin(char);
+    const tip = SIMILAR_SHAPE_HINTS[char];
+    const terms = getStudyWords(char);
+    const examples = terms.length
+      ? `<ul class="similar-word-list">${terms.map((term) => `<li>${escapeHtml(term)}</li>`).join('')}</ul>`
+      : '<small>待补充</small>';
+    const editLabel = manualStudyWords[char]?.length ? '编辑组词' : '补充组词';
+    return `<article class="similar-card">
+      <strong class="similar-character">${escapeHtml(char)}</strong>
+      <span class="similar-pinyin" lang="zh-Latn-pinyin">${escapeHtml(pinyin || '暂无拼音')}</span>
+      ${tip ? `<small>${escapeHtml(tip)}</small>` : ''}
+      <div class="similar-word-examples"><span>组词</span>${examples}</div>
+      <div class="similar-card-actions">
+        <button type="button" class="similar-secondary" data-similar-read="${escapeHtml(char)}" aria-label="听${escapeHtml(char)}的读音">🔊 听读音</button>
+        <button type="button" class="similar-word-edit" data-similar-words="${escapeHtml(char)}" aria-label="${editLabel}（${escapeHtml(char)}）">${editLabel}</button>
+      </div>
+    </article>`;
+  }).join('');
+  setSimilarViewPanel('compare');
+  chars.forEach((char) => preloadNeuralAudio(char));
+}
+
+function showSimilarGroupError(message) {
+  const error = $('#similarGroupError');
+  error.hidden = !message;
+  error.textContent = message;
+  $('#similarGroupInput').setAttribute('aria-invalid', String(Boolean(message)));
+}
+
+function openSimilarGroupDialog(group = '') {
+  stopStudySpeech();
+  stopFeedbackAudio();
+  editingSimilarGroup = group;
+  const input = $('#similarGroupInput');
+  input.value = Array.from(group).join(' ');
+  $('#similarGroupTitle').textContent = group ? '编辑形近字组' : '添加形近字组';
+  $('#deleteSimilarGroup').hidden = !group;
+  showSimilarGroupError('');
+  showDialog($('#similarGroupDialog'));
+  input.focus();
+}
+
+function saveSimilarGroups(groups) {
+  try {
+    localStorage.setItem(SIMILAR_GROUPS_KEY, JSON.stringify(groups));
+    return true;
+  } catch (error) {
+    showSimilarGroupError('暂时无法保存，请检查浏览器的存储设置。');
+    return false;
+  }
+}
+
+function saveSimilarGroup(event) {
+  event.preventDefault();
+  const chars = parseSimilarGroup($('#similarGroupInput').value);
+  if (!validSimilarGroup(chars)) return showSimilarGroupError('请输入 2–8 个不同的汉字。');
+  const group = chars.join('');
+  const custom = getCustomSimilarGroups();
+  const sorted = chars.slice().sort().join('');
+  const duplicate = [...custom, ...COMMON_SIMILAR_GROUPS].find((existing) => existing !== editingSimilarGroup
+    && Array.from(existing).sort().join('') === sorted);
+  if (editingSimilarGroup && duplicate) return showSimilarGroupError('已有相同的字组。');
+  const index = custom.indexOf(editingSimilarGroup);
+  if (!duplicate) {
+    if (index >= 0) custom[index] = group;
+    else custom.unshift(group);
+    if (!saveSimilarGroups(custom)) return;
+  }
+  selectedSimilarGroup = duplicate || group;
+  closeDialog($('#similarGroupDialog'));
+  renderSimilarView();
+  showToast(duplicate ? '已打开相同的字组' : '形近字组已保存');
+}
+
+function deleteSimilarGroup() {
+  if (!editingSimilarGroup || !window.confirm('删除这组自定义形近字？')) return;
+  if (!saveSimilarGroups(getCustomSimilarGroups().filter((group) => group !== editingSimilarGroup))) return;
+  closeDialog($('#similarGroupDialog'));
+  renderSimilarView();
+  showToast('这组形近字已删除');
+}
+
+function startSimilarPractice() {
+  similarPractice = { questions: shuffled(Array.from(selectedSimilarGroup)), index: 0, firstTry: 0 };
+  setSimilarViewPanel('practice');
+  renderSimilarQuestion();
+}
+
+function renderSimilarQuestion() {
+  const practice = similarPractice;
+  const { questions, index } = practice;
+  const char = questions[index];
+  const pinyin = similarPinyin(char);
+  const hasDistinctSound = pinyin && questions.filter((choice) => similarPinyin(choice) === pinyin).length === 1;
+  practice.answered = false;
+  practice.hadMistake = false;
+  $('#similarProgress').textContent = `${index + 1} / ${questions.length}`;
+  $('#similarLookChar').textContent = char;
+  $('#similarFeedback').textContent = '';
+  $('#nextSimilarQuestion').hidden = true;
+  $('#similarChoices').innerHTML = shuffled(questions).map((choice) => `<button type="button" data-similar-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('');
+  if (hasDistinctSound) {
+    $('#similarPrompt').textContent = '听读音，找汉字';
+    $('#similarLookChar').hidden = true;
+    $('#hideSimilarQuestion').hidden = true;
+    $('#similarChoices').hidden = false;
+    $('#playSimilarQuestion').hidden = false;
+    $('#lookSimilarQuestion').hidden = false;
+    $('#lookSimilarQuestion').textContent = '看字形';
+    speakGameText(char);
+  } else {
+    showSimilarQuestionShape();
+  }
+  $('#similarPrompt').focus();
+}
+
+function showSimilarQuestionShape() {
+  stopStudySpeech();
+  $('#similarPrompt').textContent = '记住这个字的样子';
+  $('#similarLookChar').hidden = false;
+  $('#playSimilarQuestion').hidden = true;
+  $('#lookSimilarQuestion').hidden = true;
+  $('#hideSimilarQuestion').hidden = false;
+  $('#similarChoices').hidden = true;
+  $('#similarFeedback').textContent = '';
+  $('#similarPrompt').focus();
+}
+
+function hideSimilarQuestionShape() {
+  $('#similarPrompt').textContent = '找出刚才看到的字';
+  $('#similarLookChar').hidden = true;
+  $('#lookSimilarQuestion').textContent = '再看一眼';
+  $('#lookSimilarQuestion').hidden = false;
+  $('#hideSimilarQuestion').hidden = true;
+  $('#similarChoices').hidden = false;
+  $('#similarPrompt').focus();
+}
+
+function answerSimilarQuestion(event) {
+  const button = event.target.closest('[data-similar-choice]');
+  const practice = similarPractice;
+  if (!button || !practice || practice.answered) return;
+  const char = practice.questions[practice.index];
+  $('#similarChoices').querySelector('.wrong')?.classList.remove('wrong');
+  if (button.dataset.similarChoice !== char) {
+    practice.hadMistake = true;
+    button.classList.add('wrong');
+    $('#similarFeedback').textContent = '留意字形，再选一次。';
+    return;
+  }
+  practice.answered = true;
+  if (!practice.hadMistake) practice.firstTry += 1;
+  button.classList.add('correct');
+  $('#similarChoices').querySelectorAll('button').forEach((choice) => { choice.disabled = true; });
+  $('#playSimilarQuestion').hidden = true;
+  $('#lookSimilarQuestion').hidden = true;
+  const pinyin = similarPinyin(char);
+  $('#similarFeedback').textContent = pinyin ? `选对了！「${char}」读 ${pinyin}。` : `选对了！这是「${char}」。`;
+  const next = $('#nextSimilarQuestion');
+  next.textContent = practice.index === practice.questions.length - 1 ? '看结果' : '下一题';
+  next.hidden = false;
+  next.focus();
+  speakFeedback('Bingo');
+}
+
+function advanceSimilarQuestion() {
+  const practice = similarPractice;
+  if (!practice?.answered) return;
+  stopStudySpeech();
+  stopFeedbackAudio();
+  practice.index += 1;
+  if (practice.index < practice.questions.length) return renderSimilarQuestion();
+  $('#similarResult').textContent = `练了 ${practice.questions.length} 个字，第一次就选对 ${practice.firstTry} 个。`;
+  setSimilarViewPanel('complete');
+  $('#similarCompleteTitle').focus();
 }
 
 function shuffleCurrentLesson() {
@@ -2213,6 +2465,42 @@ $('#nextLessonPractice').addEventListener('click', () => {
 $('#homeReviewAgain').addEventListener('click', reviewTodayAgain);
 $('#homeNav').addEventListener('click', () => { showView('homeView'); renderHome(); });
 $('#textbookNav').addEventListener('click', () => { showView('textbookView'); renderTextbook(); });
+$('#similarNav').addEventListener('click', () => { showView('similarView'); renderSimilarView(); });
+$('#similarGroupSelect').addEventListener('change', (event) => {
+  selectedSimilarGroup = event.target.value;
+  renderSimilarView();
+});
+$('#addSimilarGroup').addEventListener('click', () => openSimilarGroupDialog());
+$('#editSimilarGroup').addEventListener('click', () => openSimilarGroupDialog(selectedSimilarGroup));
+$('#closeSimilarGroup').addEventListener('click', () => closeDialog($('#similarGroupDialog')));
+$('#similarGroupInput').addEventListener('input', () => showSimilarGroupError(''));
+$('#similarGroupForm').addEventListener('submit', saveSimilarGroup);
+$('#deleteSimilarGroup').addEventListener('click', deleteSimilarGroup);
+$('#similarCards').addEventListener('click', (event) => {
+  const wordsButton = event.target.closest('[data-similar-words]');
+  if (wordsButton) {
+    stopStudySpeech();
+    stopFeedbackAudio();
+    openWordGroupDialog(wordsButton.dataset.similarWords);
+    return;
+  }
+  const readButton = event.target.closest('[data-similar-read]');
+  if (readButton) speakGameText(readButton.dataset.similarRead);
+});
+$('#startSimilarPractice').addEventListener('click', startSimilarPractice);
+$('#repeatSimilarPractice').addEventListener('click', startSimilarPractice);
+$('#backToSimilarCompare').addEventListener('click', () => {
+  renderSimilarComparison();
+  $('#startSimilarPractice').focus();
+});
+$('#playSimilarQuestion').addEventListener('click', () => {
+  const char = similarPractice?.questions[similarPractice.index];
+  if (char) speakGameText(char);
+});
+$('#lookSimilarQuestion').addEventListener('click', showSimilarQuestionShape);
+$('#hideSimilarQuestion').addEventListener('click', hideSimilarQuestionShape);
+$('#similarChoices').addEventListener('click', answerSimilarQuestion);
+$('#nextSimilarQuestion').addEventListener('click', advanceSimilarQuestion);
 $('#emptyTextbookAdd').addEventListener('click', () => openTextbookDialog());
 $('#closeTextbook').addEventListener('click', () => closeDialog($('#textbookDialog')));
 $('#textbookForm').addEventListener('submit', addTextbookWords);

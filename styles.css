@@ -634,6 +634,48 @@ input, textarea { width: 100%; padding: 13px 14px; border: 1px solid #ded6c9; bo
 .read-practice-complete { padding: 30px 12px; text-align: center; }
 .read-practice-complete p { margin: 0; color: var(--muted); }
 
+.main-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.similar-view { width: min(100%, 760px); margin-inline: auto; }
+.similar-view [hidden], #similarGroupDialog [hidden] { display: none; }
+.similar-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.similar-heading h2 { margin: 0; font: 700 31px "STKaiti", "KaiTi", serif; }
+.similar-toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-bottom: 12px; }
+.similar-toolbar label { font-size: 13px; font-weight: 700; }
+.similar-toolbar select { min-width: 0; min-height: 44px; padding: 8px 30px 8px 10px; border: 1px solid var(--line); border-radius: 12px; background-color: #fffdf8; color: var(--ink); font: inherit; font-size: 16px; }
+.similar-panel { padding: clamp(12px, 3vw, 24px); border: 1px solid var(--line); border-radius: 23px; background: #fffdf8; box-shadow: 0 10px 30px rgba(65,48,29,.08); }
+.similar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); gap: 9px; }
+.similar-card { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 13px 6px 8px; border: 1px solid #e6decf; border-radius: 16px; background: #f7f1e5; text-align: center; }
+.similar-character, .similar-look-char { font: 700 clamp(46px, 11vw, 76px)/1.15 "STKaiti", "KaiTi", serif; }
+.similar-pinyin { color: #39634a; font-size: 17px; font-weight: 700; }
+.similar-card small { color: #665d51; font-size: 13px; line-height: 1.25; }
+.similar-secondary { min-height: 44px; padding: 7px 10px; border: 1px solid #cedacc; border-radius: 11px; background: #eaf0e7; color: #315844; font-size: 13px; font-weight: 750; cursor: pointer; }
+.similar-word-examples { display: grid; justify-items: center; gap: 5px; width: 100%; min-width: 0; margin-top: 2px; }
+.similar-word-examples > span { color: #665d51; font-size: 12px; font-weight: 700; }
+.similar-word-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.similar-word-list li { min-width: 0; max-width: 100%; padding: 3px 6px; border-radius: 7px; background: #fffdf8; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.similar-card-actions { display: grid; gap: 2px; width: 100%; margin-top: auto; padding-top: 3px; }
+.similar-word-edit { min-height: 44px; padding: 5px 4px; border: 0; border-radius: 10px; background: transparent; color: #315844; font-size: 13px; font-weight: 700; cursor: pointer; }
+.similar-word-edit:hover { background: #eee8da; }
+.similar-primary { min-height: 48px; margin-top: 13px; background: #41684f; }
+.similar-question-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.similar-question-heading h3, .similar-complete h3 { margin: 0 0 12px; font-size: 20px; }
+.similar-question-heading > span { flex: none; padding: 4px 8px; border-radius: 15px; background: #eaf0e7; color: #315844; font-size: 13px; font-weight: 700; }
+.similar-look-char { display: grid; min-height: 110px; margin-bottom: 10px; place-items: center; border-radius: 17px; background: #f7f1e5; }
+.similar-prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.similar-prompt-actions .similar-primary { margin-top: 0; }
+.similar-options button { min-height: 78px; padding: 5px; border: 1px solid #e1d7c6; border-radius: 15px; background: #f7f1e5; font: 700 clamp(36px, 9vw, 56px)/1.15 "STKaiti", "KaiTi", serif; cursor: pointer; }
+.similar-options button.correct { border-color: #6c9977; background: #e1f0e4; color: #244d34; }
+.similar-options button.wrong { border-color: #d17665; background: #f8e7e1; }
+.similar-options button:disabled { cursor: default; }
+.similar-feedback { margin: 11px 0 0; font-size: 15px; line-height: 1.5; }
+.similar-feedback:empty { margin: 0; }
+.similar-complete { text-align: center; }
+.similar-complete p { margin: 0; }
+.similar-back { margin-top: 10px; }
+.similar-input-error { margin: 6px 0; color: var(--red-dark); font-size: 13px; }
+.similar-delete { display: block; min-height: 44px; margin: 9px auto 0; }
+.similar-view :is(button, select):focus-visible { outline: 2px solid #41684f; outline-offset: 2px; }
+
 @media (orientation: landscape) and (min-width: 650px) {
   .read-practice-board { grid-template-columns: minmax(150px, .8fr) minmax(0, 1fr); align-items: center; gap: 22px; }
   .read-practice-panel { min-height: 0; }

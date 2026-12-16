@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="字时光" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=67" />
+  <link rel="stylesheet" href="styles.css?v=68" />
   <title>字时光 · 识字复习</title>
 </head>
 <body>
@@ -241,6 +241,46 @@
       </div>
     </section>
 
+    <section id="similarView" class="view similar-view" aria-labelledby="similarTitle">
+      <header class="similar-heading">
+        <h2 id="similarTitle">形近字</h2>
+        <button id="addSimilarGroup" class="similar-secondary" type="button">＋ 添加一组</button>
+      </header>
+      <div class="similar-toolbar">
+        <label for="similarGroupSelect">选择字组</label>
+        <select id="similarGroupSelect"></select>
+        <button id="editSimilarGroup" class="similar-secondary" type="button" hidden>编辑本组</button>
+      </div>
+
+      <div class="similar-panel" id="similarCompare">
+        <div class="similar-grid" id="similarCards" aria-label="字形和读音对照"></div>
+        <button id="startSimilarPractice" class="primary-button similar-primary" type="button">开始辨字</button>
+      </div>
+
+      <div class="similar-panel similar-practice" id="similarPractice" hidden>
+        <div class="similar-question-heading">
+          <h3 id="similarPrompt" tabindex="-1">听读音，找汉字</h3>
+          <span id="similarProgress"></span>
+        </div>
+        <strong id="similarLookChar" class="similar-look-char" hidden></strong>
+        <div class="similar-prompt-actions">
+          <button id="playSimilarQuestion" class="similar-secondary" type="button">播放读音</button>
+          <button id="lookSimilarQuestion" class="similar-secondary" type="button">看字形</button>
+          <button id="hideSimilarQuestion" class="primary-button similar-primary" type="button" hidden>我记住了，开始找字</button>
+        </div>
+        <div class="similar-grid similar-options" id="similarChoices" aria-label="选出对应的字"></div>
+        <p class="similar-feedback" id="similarFeedback" role="status"></p>
+        <button id="nextSimilarQuestion" class="primary-button similar-primary" type="button" hidden>下一题</button>
+      </div>
+
+      <div class="similar-panel similar-complete" id="similarComplete" hidden>
+        <h3 id="similarCompleteTitle" tabindex="-1">这组练完啦</h3>
+        <p id="similarResult"></p>
+        <button id="repeatSimilarPractice" class="primary-button similar-primary" type="button">再练一遍</button>
+      </div>
+      <button id="backToSimilarCompare" class="similar-secondary similar-back" type="button" hidden>返回对照</button>
+    </section>
+
     <div class="pug-runner" id="pugRunner">
       <button class="pug-runner-button" id="pugGreeting" type="button" aria-label="听皮皮打招呼">
         <img src="assets/pug-runner.png" alt="" />
@@ -251,6 +291,7 @@
     <nav class="main-nav" id="mainNav" aria-label="主要功能">
       <button id="homeNav" type="button"><span>◉</span><b>今日</b></button>
       <button class="active" id="textbookNav" type="button"><span>田</span><b>课本识字</b></button>
+      <button id="similarNav" type="button"><span aria-hidden="true">辨</span><b>形近字</b></button>
     </nav>
   </main>
 
@@ -385,11 +426,26 @@
     </form>
   </dialog>
 
+  <dialog id="similarGroupDialog" aria-labelledby="similarGroupTitle">
+    <form id="similarGroupForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="similarGroupTitle">添加形近字组</h2>
+        <button type="button" class="close-button" id="closeSimilarGroup" aria-label="关闭">×</button>
+      </div>
+      <label for="similarGroupInput">输入形近字</label>
+      <textarea id="similarGroupInput" rows="2" placeholder="例如：未 末" aria-describedby="similarGroupHelp similarGroupError" required></textarea>
+      <p id="similarGroupHelp" class="field-help">每组 2–8 个不同的汉字，可以连续输入，也可以用空格或顿号分隔。</p>
+      <p id="similarGroupError" class="similar-input-error" role="alert" hidden></p>
+      <button class="primary-button similar-primary" type="submit">保存字组</button>
+      <button id="deleteSimilarGroup" class="text-button similar-delete" type="button" hidden>删除这组</button>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
+  <script src="pinyin-pro.js?v=68"></script>
   <script src="https://cdn.jsdelivr.net/npm/cnchar@3.2.6/cnchar.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/cnchar-words@3.2.6/cnchar.words.min.js"></script>
-  <script src="cloud-config.js?v=67"></script>
-  <script src="app.js?v=67"></script>
+  <script src="cloud-config.js?v=68"></script>
+  <script src="app.js?v=68"></script>
 </body>
 </html>
